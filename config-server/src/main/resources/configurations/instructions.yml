@@ -1,0 +1,48 @@
+
+
+eureka:
+  instance:
+    hostname: localhost
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+
+
+server:
+  port: 8096
+spring:
+  application:
+    name: instructions
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/step
+    username: postgres
+    password: letmein
+  jpa:
+    hibernate:
+      ddl-auto: create
+    database: postgresql
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+  flyway:
+    baseline-on-migrate: true
+    enabled: true
+    baseline-description: "init"
+    baseline-version: 0
+    user: postgres
+    password: letmein
+
+application:
+  config:
+    users-url: http://localhost:8080/api/v1/users
+
+    rabbitmq:
+      host: localhost
+      port: 5672
+      username: guest
+      password: guest
+
+management:
+  tracing:
+    sampling:
+      probability: 1.0
+

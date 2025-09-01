@@ -1,0 +1,66 @@
+eureka:
+  client:
+    register-with-eureka: true
+
+server:
+  port: 8080
+
+spring:
+  application:
+    name: gateway
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+
+      routes:
+        - id: recipes
+          uri: http://localhost:8070
+          predicates:
+            - Path=/api/v1/recipe/**
+          filters:
+            - AuthenticationFilter
+        - id: steps
+          uri: http://localhost:8091
+          predicates:
+            - Path=/api/v1/step/**
+          filters:
+            - AuthenticationFilter
+        - id: users
+          uri: http://localhost:8087
+          predicates:
+            - Path=/api/v1/users/auth/**
+
+        - id: ingredients
+          uri: http://localhost:8095
+          predicates:
+            - Path=/api/v1/ingredient/**
+          filters:
+            - AuthenticationFilter
+        - id: instructions
+          uri: http://localhost:8096
+          predicates:
+            - Path=/api/v1/instruction/**
+          filters:
+            - AuthenticationFilter
+        - id: ingredientSteps
+          uri: http://localhost:9997
+          predicates:
+            - Path=/api/v1/ingredientStep/**
+          filters:
+            - AuthenticationFilter
+        - id: foods
+          uri: http://localhost:8094
+          predicates:
+            - Path=/api/v1/food/**
+          filters:
+             - AuthenticationFilter
+
+
+
+
+management:
+  tracing:
+    sampling:
+      probability: 1.0
